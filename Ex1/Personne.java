@@ -4,15 +4,15 @@ import java.time.Year;
 
 public class Personne {
 
-    // attributs en private pour respecter l'encapsulation
+    // attributs
     private String nom;
     private String prenom;
     private int anNaissance;
 
-    // compteur commun a toutes les personnes (static)
+    // compteur pour la question 12
     private static int nbPersonnes = 0;
 
-    // constructeur naturel
+    // constructeur 1
     public Personne(String nom, String prenom, int anNaissance) {
         this.nom = nom;
         this.prenom = prenom;
@@ -21,12 +21,12 @@ public class Personne {
         afficherNbPers();
     }
 
-    // constructeur avec nom = "Inconnu"
+    // constructeur 2 (nom inconnu)
     public Personne(String prenom, int anNaissance) {
         this("Inconnu", prenom, anNaissance);
     }
 
-    // constructeur par defaut, il appelle le premier constructeur
+    // constructeur par defaut
     public Personne() {
         this("Potter", "Harry", 1980);
     }
@@ -57,7 +57,7 @@ public class Personne {
         this.anNaissance = anNaissance;
     }
 
-    // Exercice 2
+    // ---------- Exercice 2 ----------
     public int calculerAge() {
         int anneeActuelle = Year.now().getValue();
         return anneeActuelle - anNaissance;
@@ -77,7 +77,7 @@ public class Personne {
         System.out.println("Nombre de personnes créées : " + nbPersonnes);
     }
 
-    // Exercice 3
+    // ---------- Exercice 3 ----------
     public static boolean isBissextile(int annee) {
         if ((annee % 4 == 0 && annee % 100 != 0) || annee % 400 == 0) {
             return true;
@@ -114,7 +114,6 @@ public class Personne {
     }
 
     public static boolean isPalindrome(String mot) {
-        // on enleve les espaces et on met tout en minuscule
         String s = mot.replace(" ", "").toLowerCase();
         int i = 0;
         int j = s.length() - 1;
@@ -159,7 +158,7 @@ public class Personne {
         System.out.println("=== mange() ===");
         personne1.mange("Sandwich");
         personne2.mange("Pomme");
-        personne3.mange("Chocogrenouille");
+        personne3.mange("Pizza");
 
         System.out.println();
         System.out.println("=== afficherNbPers() ===");
@@ -184,6 +183,5 @@ public class Personne {
         System.out.println("Prénom \"" + personne2.getPrenom() + "\" palindrome ? " + isPalindrome(personne2.getPrenom()));
         System.out.println("Année " + personne2.getAnNaissance() + " palindrome ? " + isPalindrome(String.valueOf(personne2.getAnNaissance())));
         System.out.println("Prénom \"" + personne4.getPrenom() + "\" palindrome ? " + isPalindrome(personne4.getPrenom()));
-        System.out.println("\"Esope reste ici et se repose\" palindrome ? " + isPalindrome("Esope reste ici et se repose"));
     }
 }
