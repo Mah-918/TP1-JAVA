@@ -13,7 +13,7 @@ public class Main {
         magasin.ajouterProduit(new Produit(3, "Ecran", 149.0, 3));
         magasin.ajouterProduit(new Produit(4, "Casque", 59.9, 0));
 
-        Client client = new Client(1, "Mahmoud", "client@exemple.fr");
+        Client client = new Client(1, "Mahmoud ABOUKAMAR", "mahmoudaboukamar@outlook.fr");
         Panier panier = new Panier();
 
         System.out.println("Bienvenue " + client.getNom() + " !");
