@@ -15,7 +15,7 @@ public class Commande {
         compteur++;
         this.idCommande = compteur;
         this.client = client;
-        // on copie la liste pour que la commande reste la meme si on vide le panier
+        // copie de la liste sinon ca se vide avec le panier
         this.produitsCommandes = new ArrayList<Produit>(panier.getProduits());
         this.total = panier.calculerTotal();
     }
